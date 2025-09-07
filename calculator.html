@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loan Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculator {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    label {
+      font-size: 14px;
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .results {
+      margin-top: 20px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+    .results p {
+      margin: 8px 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Loan Calculator</h2>
+    <label>Loan Amount (₹)</label>
+    <input type="number" id="loanAmount" placeholder="Enter loan amount">
+
+    <label>Initial Amount / Down Payment (₹)</label>
+    <input type="number" id="initialAmount" placeholder="Enter initial amount">
+
+    <label>Interest Rate (%)</label>
+    <input type="number" id="interestRate" placeholder="Annual interest %">
+
+    <label>Tenure (Months)</label>
+    <input type="number" id="tenure" placeholder="Enter loan tenure in months">
+
+    <button onclick="calculateLoan()">Calculate</button>
+
+    <div class="results" id="results"></div>
+  </div>
+
+  <script>
+    function calculateLoan() {
+      const loanAmount = parseFloat(document.getElementById("loanAmount").value) || 0;
+      const initialAmount = parseFloat(document.getElementById("initialAmount").value) || 0;
+      const interestRate = parseFloat(document.getElementById("interestRate").value) || 0;
+      const tenure = parseInt(document.getElementById("tenure").value) || 0;
+
+      const principal = loanAmount - initialAmount;
+      if (principal <= 0 || interestRate <= 0 || tenure <= 0) {
+        document.getElementById("results").innerHTML = "<p>Please enter valid values!</p>";
+        return;
+      }
+
+      const monthlyRate = interestRate / 12 / 100;
+      const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, tenure)) /
+                  (Math.pow(1 + monthlyRate, tenure) - 1);
+
+      const totalPayment = emi * tenure;
+      const totalInterest = totalPayment - principal;
+
+      document.getElementById("results").innerHTML = `
+        <p>Principal Amount: ₹${principal.toFixed(2)}</p>
+        <p>Monthly EMI: ₹${emi.toFixed(2)}</p>
+        <p>Total Interest: ₹${totalInterest.toFixed(2)}</p>
+        <p>Total Payment (Principal + Interest): ₹${totalPayment.toFixed(2)}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
